@@ -30,7 +30,22 @@ See [COLORS.md](COLORS.md) for the complete color reference.
 
 ## 📦 Installation
 
-### Option 1: Install as a Dev Extension in Zed (Recommended)
+### Option 1: Quick Install (One-liner from GitHub Releases)
+
+**macOS / Linux:**
+```bash
+mkdir -p ~/.config/zed/themes && curl -fsSL https://github.com/dvigo/modern-dark-pro-zed/releases/latest/download/modern-dark-pro.json -o ~/.config/zed/themes/modern-dark-pro.json
+```
+
+**Windows (PowerShell):**
+```powershell
+New-Item -ItemType Directory -Force -Path "$env:APPDATA\Zed\themes" | Out-Null
+Invoke-WebRequest -Uri "https://github.com/dvigo/modern-dark-pro-zed/releases/latest/download/modern-dark-pro.json" -OutFile "$env:APPDATA\Zed\themes\modern-dark-pro.json"
+```
+
+Zed reloads `~/.config/zed/themes/` automatically—open the Theme Selector (`Cmd+K Cmd+T` / `Ctrl+K Ctrl+T`) and pick your variant.
+
+### Option 2: Install as a Dev Extension in Zed
 
 1. Clone this repository:
    ```bash
@@ -42,26 +57,13 @@ See [COLORS.md](COLORS.md) for the complete color reference.
 5. Select the `modern-dark-pro-zed` directory
 6. Open the Theme Selector (`Cmd+K Cmd+T` / `Ctrl+K Ctrl+T`) and pick your preferred variant
 
-### Option 2: Install Theme JSON Directly
-
-Run the included script or copy `themes/modern-dark-pro.json` to your Zed user themes directory:
+### Option 3: Local Install Script
 
 ```bash
+git clone https://github.com/dvigo/modern-dark-pro-zed.git
+cd modern-dark-pro-zed
 ./install.sh
 ```
-
-Or manually:
-
-```bash
-mkdir -p ~/.config/zed/themes
-cp themes/modern-dark-pro.json ~/.config/zed/themes/modern-dark-pro.json
-```
-
-### Option 3: From Zed Extensions (Once Published)
-
-1. Open Extensions in Zed (`Cmd+Shift+X` / `Ctrl+Shift+X`)
-2. Search for **Modern Dark Pro**
-3. Click **Install**
 
 ## 🚀 Usage
 
