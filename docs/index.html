@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="monokai">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Dark Pro for Zed — Monokai, Night &amp; Dracula Theme Family</title>
+  <meta name="description" content="A modern, clean, high-contrast Zed theme family with three dark variants: Monokai, Night, and Dracula. Full Zed Schema v0.2.0 support and one-command install." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dvigo.github.io/modern-dark-pro-zed/" />
+  <meta property="og:title" content="Modern Dark Pro for Zed" />
+  <meta property="og:description" content="Three crisp dark themes for Zed — Monokai, Night &amp; Dracula. Full UI, terminal ANSI, git, diagnostics &amp; Tree-sitter syntax support." />
+  <meta property="og:image" content="https://dvigo.github.io/modern-dark-pro-zed/assets/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Modern Dark Pro for Zed" />
+  <meta name="twitter:description" content="Three crisp dark themes for Zed — Monokai, Night &amp; Dracula. One-command install." />
+  <meta name="twitter:image" content="https://dvigo.github.io/modern-dark-pro-zed/assets/og-preview.png" />
+
+  <style>
+    :root {
+      --bg-page: #050507;
+      --bg-card: #0d0e12;
+      --bg-elevated: #14161d;
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text-main: #f4f4f6;
+      --text-muted: #9ca3af;
+      --accent: #3794ff;
+      --accent-soft: rgba(55, 148, 255, 0.16);
+      --radius: 14px;
+      --mono: ui-monospace, "JetBrains Mono", "SF Mono", "Fira Code", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+
+      /* Live Editor Theme Tokens (Monokai default) */
+      --ed-chrome: #000000;
+      --ed-surface: #000000;
+      --ed-bg: #000000;
+      --ed-fg: #ffffff;
+      --ed-border: rgba(255, 255, 255, 0.14);
+      --ed-active-line: #1a1a1a;
+      --ed-selection: rgba(38, 79, 120, 0.8);
+      --ed-line-num: #858585;
+      --ed-line-num-active: #c6c6c6;
+      --ed-status-bg: #007acc;
+      --ed-status-fg: #ffffff;
+      --ed-tab-active: #000000;
+      --ed-tab-inactive: #000000;
+      --ed-muted: rgba(255, 255, 255, 0.52);
+
+      /* Syntax Tokens */
+      --syn-comment: #75715e;
+      --syn-keyword: #f92672;
+      --syn-function: #a6e22e;
+      --syn-string: #e6db74;
+      --syn-number: #ae81ff;
+      --syn-type: #66d9ef;
+      --syn-variable: #66d9ef;
+      --syn-param: #fd971f;
+      --syn-operator: #f92672;
+      --syn-property: #66d9ef;
+      --syn-punct: #d4d4d4;
+      --syn-special: #fd971f;
+    }
+
+    html[data-theme="night"] {
+      --accent: #82aaff;
+      --accent-soft: rgba(130, 170, 255, 0.16);
+      --ed-chrome: #000000;
+      --ed-surface: #000000;
+      --ed-bg: #000000;
+      --ed-fg: #ffffff;
+      --ed-border: rgba(255, 255, 255, 0.14);
+      --ed-active-line: #1a1a1a;
+      --ed-selection: rgba(38, 79, 120, 0.8);
+      --ed-line-num: #858585;
+      --ed-line-num-active: #c6c6c6;
+      --ed-status-bg: #007acc;
+      --ed-status-fg: #ffffff;
+      --ed-tab-active: #000000;
+      --ed-tab-inactive: #000000;
+      --ed-muted: rgba(255, 255, 255, 0.52);
+
+      --syn-comment: #5c6370;
+      --syn-keyword: #c792ea;
+      --syn-function: #82aaff;
+      --syn-string: #c3e88d;
+      --syn-number: #f78c6c;
+      --syn-type: #ffcb6b;
+      --syn-variable: #80cbc4;
+      --syn-param: #d9f5dd;
+      --syn-operator: #89ddff;
+      --syn-property: #80cbc4;
+      --syn-punct: #89ddff;
+      --syn-special: #ff5370;
+    }
+
+    html[data-theme="dracula"] {
+      --accent: #bd93f9;
+      --accent-soft: rgba(189, 147, 249, 0.16);
+      --ed-chrome: #191a21;
+      --ed-surface: #21222c;
+      --ed-bg: #282a36;
+      --ed-fg: #f8f8f2;
+      --ed-border: #191a21;
+      --ed-active-line: rgba(68, 71, 90, 0.35);
+      --ed-selection: rgba(68, 71, 90, 0.85);
+      --ed-line-num: #6272a4;
+      --ed-line-num-active: #f8f8f2;
+      --ed-status-bg: #191a21;
+      --ed-status-fg: #f8f8f2;
+      --ed-tab-active: #282a36;
+      --ed-tab-inactive: #21222c;
+      --ed-muted: #6272a4;
+
+      --syn-comment: #6272a4;
+      --syn-keyword: #ff79c6;
+      --syn-function: #50fa7b;
+      --syn-string: #f1fa8c;
+      --syn-number: #bd93f9;
+      --syn-type: #8be9fd;
+      --syn-variable: #f8f8f2;
+      --syn-param: #ffb86c;
+      --syn-operator: #ff79c6;
+      --syn-property: #8be9fd;
+      --syn-punct: #f8f8f2;
+      --syn-special: #bd93f9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(900px 420px at 50% -120px, var(--accent-soft), transparent 70%),
+        var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Nav */
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      background: rgba(5, 5, 7, 0.72);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a { color: var(--text-muted); }
+    .nav-links a:hover { color: var(--text-main); text-decoration: none; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 64px 0 40px;
+    }
+
+    .hero-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+      border: 1px solid var(--border-subtle);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin: 14px 0 16px;
+    }
+
+    .subtitle {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 1.08rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #050507;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      border-color: transparent;
+    }
+
+    .editions {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Preview Section */
+    .section {
+      padding: 28px 0 56px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+
+    .switcher {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .switch-btn:hover { color: var(--text-main); }
+
+    .switch-btn[aria-selected="true"] {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Zed Mockup Window */
+    .zed-window {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+      background: var(--ed-chrome);
+      color: var(--ed-fg);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .zed-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--ed-chrome);
+      border-bottom: 1px solid var(--ed-border);
+      font-size: 0.8rem;
+      color: var(--ed-muted);
+    }
+
+    .traffic-lights {
+      display: flex;
+      gap: 7px;
+    }
+
+    .tl { width: 11px; height: 11px; border-radius: 50%; }
+    .tl-r { background: #ff5f56; }
+    .tl-y { background: #ffbd2e; }
+    .tl-g { background: #27c93f; }
+
+    .zed-body {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      min-height: 360px;
+    }
+
+    .zed-sidebar {
+      background: var(--ed-surface);
+      border-right: 1px solid var(--ed-border);
+      padding: 12px 10px;
+      font-size: 0.82rem;
+    }
+
+    .sidebar-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ed-muted);
+      padding: 4px 8px 8px;
+    }
+
+    .tree-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--ed-muted);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      border: none;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+    }
+
+    .tree-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ed-fg);
+    }
+
+    .tree-item.active {
+      background: var(--ed-selection);
+      color: var(--ed-fg);
+    }
+
+    .git-badge { font-size: 0.7rem; font-weight: 700; }
+    .git-m { color: #e2c08d; }
+    .git-a { color: #81b88b; }
+
+    .zed-main {
+      display: flex;
+      flex-direction: column;
+      background: var(--ed-bg);
+      min-width: 0;
+    }
+
+    .zed-tabs {
+      display: flex;
+      background: var(--ed-chrome);
+      border-bottom: 1px solid var(--ed-border);
+      overflow-x: auto;
+    }
+
+    .zed-tab {
+      padding: 9px 16px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ed-muted);
+      background: var(--ed-tab-inactive);
+      border: none;
+      border-right: 1px solid var(--ed-border);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .zed-tab.active {
+      background: var(--ed-tab-active);
+      color: var(--ed-fg);
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .zed-editor {
+      padding: 16px 0;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      flex: 1;
+    }
+
+    .code-line {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      padding: 0 18px 0 0;
+      white-space: pre;
+    }
+
+    .code-line.active-line {
+      background: var(--ed-active-line);
+    }
+
+    .ln {
+      text-align: right;
+      padding-right: 16px;
+      color: var(--ed-line-num);
+      user-select: none;
+    }
+
+    .code-line.active-line .ln {
+      color: var(--ed-line-num-active);
+    }
+
+    .tok-c { color: var(--syn-comment); font-style: italic; }
+    .tok-k { color: var(--syn-keyword); }
+    .tok-f { color: var(--syn-function); }
+    .tok-s { color: var(--syn-string); }
+    .tok-n { color: var(--syn-number); }
+    .tok-t { color: var(--syn-type); font-style: italic; }
+    .tok-v { color: var(--syn-variable); }
+    .tok-a { color: var(--syn-param); font-style: italic; }
+    .tok-o { color: var(--syn-operator); }
+    .tok-p { color: var(--syn-property); }
+    .tok-x { color: var(--syn-punct); }
+    .tok-sp { color: var(--syn-special); font-style: italic; }
+    .sel { background: var(--ed-selection); border-radius: 3px; padding: 1px 0; }
+
+    .zed-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 14px;
+      background: var(--ed-status-bg);
+      color: var(--ed-status-fg);
+      font-size: 0.76rem;
+      font-family: var(--mono);
+    }
+
+    .status-group { display: flex; gap: 16px; }
+
+    /* Color Swatches */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-main);
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .swatch:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .swatch-color {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+    }
+
+    .swatch-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    .swatch-hex {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    /* Install Cards */
+    .install-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .install-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .cmd-box {
+      position: relative;
+      background: #06070a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 16px 96px 16px 16px;
+      font-family: var(--mono);
+      font-size: 0.83rem;
+      overflow-x: auto;
+      color: #e5e7eb;
+    }
+
+    .copy-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .install-note {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0 42px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 50;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 760px) {
+      .zed-body { grid-template-columns: 1fr; }
+      .zed-sidebar { display: none; }
+      .nav-links a.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <img src="./assets/icon.png" alt="Modern Dark Pro icon" />
+        <span>Modern Dark Pro <span style="color: var(--text-muted); font-weight: 500;">for Zed</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#preview" class="hide-sm">Live Preview</a>
+        <a href="#install" class="hide-sm">Install</a>
+        <a href="#features" class="hide-sm">Features</a>
+        <a href="https://github.com/dvigo/modern-dark-pro-zed" target="_blank" rel="noopener">GitHub</a>
+        <span class="pill">v1.1.4</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-icon" src="./assets/icon.png" alt="Modern Dark Pro logo" />
+      <div><span class="pill">Zed Theme Schema v0.2.0 &middot; 3 Dark Variants</span></div>
+      <h1>Modern Dark Pro for Zed</h1>
+      <p class="subtitle">
+        High-contrast, distraction-free dark themes crafted for long coding sessions.
+        Includes <strong>Monokai</strong>, <strong>Night</strong>, and <strong>Dracula</strong> with complete UI, terminal ANSI, Git, diagnostics, and Tree-sitter syntax support.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#install">Quick Install</a>
+        <a class="btn" href="https://github.com/dvigo/modern-dark-pro-zed/releases/latest/download/modern-dark-pro.json" download>
+          Download JSON
+        </a>
+        <a class="btn" href="https://github.com/dvigo/modern-dark-pro-zed" target="_blank" rel="noopener">
+          Star on GitHub
+        </a>
+      </div>
+      <p class="editions">
+        Also available for
+        <a href="https://github.com/dvigo/modern-dark-pro" target="_blank" rel="noopener">VSCode</a>
+        &middot; MIT Licensed &middot; Free &amp; Open Source
+      </p>
+    </section>
+
+    <section class="section" id="preview">
+      <div class="section-head">
+        <h2>Interactive Theme Preview</h2>
+        <div class="switcher" role="tablist" aria-label="Theme variants">
+          <button class="switch-btn" role="tab" aria-selected="true" data-variant="monokai">
+            <span class="dot" style="background:#f92672;"></span> Monokai
+          </button>
+          <button class="switch-btn" role="tab" aria-selected="false" data-variant="night">
+            <span class="dot" style="background:#82aaff;"></span> Night
+          </button>
+          <button class="switch-btn" role="tab" aria-selected="false" data-variant="dracula">
+            <span class="dot" style="background:#bd93f9;"></span> Dracula
+          </button>
+        </div>
+      </div>
+
+      <div class="zed-window" aria-label="Interactive Zed editor preview">
+        <div class="zed-titlebar">
+          <div class="traffic-lights" aria-hidden="true">
+            <span class="tl tl-r"></span>
+            <span class="tl tl-y"></span>
+            <span class="tl tl-g"></span>
+          </div>
+          <span id="window-title">modern-dark-pro &mdash; Modern Dark Pro - Monokai</span>
+          <span>Zed</span>
+        </div>
+
+        <div class="zed-body">
+          <aside class="zed-sidebar" aria-label="Project files">
+            <div class="sidebar-title">Project</div>
+            <button class="tree-item active" data-lang="ts"><span>useCounter.ts</span><span class="git-badge git-m">M</span></button>
+            <button class="tree-item" data-lang="py"><span>pipeline.py</span><span class="git-badge git-a">A</span></button>
+            <button class="tree-item" data-lang="rs"><span>theme.rs</span><span class="git-badge"></span></button>
+          </aside>
+
+          <div class="zed-main">
+            <div class="zed-tabs" role="tablist" aria-label="Code language">
+              <button class="zed-tab active" data-lang="ts">useCounter.ts</button>
+              <button class="zed-tab" data-lang="py">pipeline.py</button>
+              <button class="zed-tab" data-lang="rs">theme.rs</button>
+            </div>
+            <div class="zed-editor" id="code-view" role="tabpanel"></div>
+          </div>
+        </div>
+
+        <div class="zed-statusbar">
+          <div class="status-group">
+            <span>&#9095; main</span>
+            <span>0 errors &middot; 0 warnings</span>
+          </div>
+          <div class="status-group">
+            <span id="status-theme">Modern Dark Pro - Monokai</span>
+            <span id="status-lang">TypeScript</span>
+            <span>Ln 9, Col 24</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="palette-grid" id="palette-grid" aria-label="Active variant color palette"></div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="install-card">
+        <div class="install-header">
+          <h2>Install in Seconds</h2>
+          <div class="switcher" role="tablist" aria-label="Install method">
+            <button class="switch-btn" role="tab" aria-selected="true" data-install="unix">macOS / Linux</button>
+            <button class="switch-btn" role="tab" aria-selected="false" data-install="win">Windows</button>
+            <button class="switch-btn" role="tab" aria-selected="false" data-install="dev">Dev Extension</button>
+          </div>
+        </div>
+
+        <div class="cmd-box">
+          <code id="install-cmd"></code>
+          <button class="copy-btn" id="copy-install">Copy</button>
+        </div>
+        <p class="install-note" id="install-note"></p>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <h2>Built for Real Zed Workflows</h2>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <h3>Full Schema v0.2.0 Coverage</h3>
+          <p>Every single one of Zed's 142 style properties is explicitly tuned across all three dark variants—no unstyled panels or fallback glitches.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Pure Black &amp; Dracula Surfaces</h3>
+          <p>Monokai and Night deliver crisp OLED-friendly <code>#000000</code> chrome, while Dracula brings the iconic <code>#282a36</code> / <code>#21222c</code> palette.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Complete Terminal &amp; Git Colors</h3>
+          <p>Standard, bright, and dim ANSI terminal palettes plus clear Git diff, status, diagnostic, and rainbow bracket accents.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Tree-sitter Syntax Precision</h3>
+          <p>Carefully mapped scopes for TypeScript/JavaScript, Python, Rust, Go, Java, C/C++, HTML/CSS, JSON, and Markdown.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>Modern Dark Pro for Zed &middot; MIT License &middot; Crafted by <a href="https://github.com/dvigo" target="_blank" rel="noopener">dvigo</a></span>
+      <span>
+        <a href="https://github.com/dvigo/modern-dark-pro-zed" target="_blank" rel="noopener">Zed Repo</a>
+        &middot;
+        <a href="https://github.com/dvigo/modern-dark-pro" target="_blank" rel="noopener">VSCode Repo</a>
+        &middot;
+        <a href="https://github.com/dvigo/modern-dark-pro-zed/releases" target="_blank" rel="noopener">Releases</a>
+      </span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const VARIANTS = {
+      monokai: {
+        name: "Modern Dark Pro - Monokai",
+        swatches: [
+          ["Background", "#000000"],
+          ["Status Bar", "#007acc"],
+          ["Keywords", "#f92672"],
+          ["Functions", "#a6e22e"],
+          ["Strings", "#e6db74"],
+          ["Types / Vars", "#66d9ef"],
+          ["Constants", "#ae81ff"],
+          ["Parameters", "#fd971f"]
+        ]
+      },
+      night: {
+        name: "Modern Dark Pro - Night",
+        swatches: [
+          ["Background", "#000000"],
+          ["Status Bar", "#007acc"],
+          ["Keywords", "#c792ea"],
+          ["Functions", "#82aaff"],
+          ["Strings", "#c3e88d"],
+          ["Types", "#ffcb6b"],
+          ["Variables", "#80cbc4"],
+          ["Constants", "#f78c6c"]
+        ]
+      },
+      dracula: {
+        name: "Modern Dark Pro - Dracula",
+        swatches: [
+          ["Editor", "#282a36"],
+          ["Sidebar", "#21222c"],
+          ["Keywords", "#ff79c6"],
+          ["Functions", "#50fa7b"],
+          ["Strings", "#f1fa8c"],
+          ["Types / Cyan", "#8be9fd"],
+          ["Constants", "#bd93f9"],
+          ["Parameters", "#ffb86c"]
+        ]
+      }
+    };
+
+    const SNIPPETS = {
+      ts: {
+        label: "TypeScript",
+        lines: [
+          `<span class="tok-k">import</span> <span class="tok-x">{</span> <span class="tok-v">useCallback</span><span class="tok-x">,</span> <span class="tok-v">useState</span> <span class="tok-x">}</span> <span class="tok-k">from</span> <span class="tok-s">'react'</span><span class="tok-x">;</span>`,
+          ``,
+          `<span class="tok-c">/** A custom hook to manage a bounded counter. */</span>`,
+          `<span class="tok-k">export function</span> <span class="tok-f">useCounter</span><span class="tok-x">(</span><span class="tok-a">initial</span><span class="tok-x">:</span> <span class="tok-t">number</span> <span class="tok-o">=</span> <span class="tok-n">0</span><span class="tok-x">,</span> <span class="tok-a">max</span><span class="tok-x">:</span> <span class="tok-t">number</span> <span class="tok-o">=</span> <span class="tok-n">10</span><span class="tok-x">)</span> <span class="tok-x">{</span>`,
+          `  <span class="tok-k">const</span> <span class="tok-x">[</span><span class="tok-v">count</span><span class="tok-x">,</span> <span class="tok-v">setCount</span><span class="tok-x">]</span> <span class="tok-o">=</span> <span class="tok-f">useState</span><span class="tok-x">&lt;</span><span class="tok-t">number</span><span class="tok-x">&gt;(</span><span class="tok-a">initial</span><span class="tok-x">);</span>`,
+          ``,
+          `  <span class="tok-k">const</span> <span class="tok-v">increment</span> <span class="tok-o">=</span> <span class="tok-f">useCallback</span><span class="tok-x">(()</span> <span class="tok-o">=&gt;</span> <span class="tok-x">{</span>`,
+          `    <span class="tok-f">setCount</span><span class="tok-x">((</span><span class="tok-a">prev</span><span class="tok-x">)</span> <span class="tok-o">=&gt;</span> <span class="tok-x">(</span><span class="tok-a">prev</span> <span class="tok-o">&lt;</span> <span class="tok-a">max</span> <span class="tok-o">?</span> <span class="tok-a">prev</span> <span class="tok-o">+</span> <span class="tok-n">1</span> <span class="tok-o">:</span> <span class="tok-a">prev</span><span class="tok-x">));</span>`,
+          `  <span class="tok-x">},</span> <span class="tok-x">[</span><span class="sel"><span class="tok-a">max</span></span><span class="tok-x">]);</span>`,
+          ``,
+          `  <span class="tok-k">return</span> <span class="tok-x">{</span> <span class="tok-p">count</span><span class="tok-x">,</span> <span class="tok-p">increment</span><span class="tok-x">,</span> <span class="tok-p">isMax</span><span class="tok-x">:</span> <span class="tok-v">count</span> <span class="tok-o">===</span> <span class="tok-a">max</span> <span class="tok-x">};</span>`,
+          `<span class="tok-x">}</span>`,
+          ``,
+          `<span class="tok-c">// Ready for extended sessions in Zed</span>`,
+          `<span class="tok-v">console</span><span class="tok-x">.</span><span class="tok-f">log</span><span class="tok-x">(</span><span class="tok-s">\`Active theme: \${</span><span class="tok-v">variant</span><span class="tok-s">}\`</span><span class="tok-x">);</span>`
+        ]
+      },
+      py: {
+        label: "Python",
+        lines: [
+          `<span class="tok-k">from</span> <span class="tok-v">dataclasses</span> <span class="tok-k">import</span> <span class="tok-t">dataclass</span>`,
+          ``,
+          `<span class="tok-c"># High-contrast syntax highlighting for Python</span>`,
+          `<span class="tok-f">@dataclass</span>`,
+          `<span class="tok-k">class</span> <span class="tok-t">ThemePalette</span><span class="tok-x">:</span>`,
+          `    <span class="tok-p">name</span><span class="tok-x">:</span> <span class="tok-t">str</span>`,
+          `    <span class="tok-p">dark</span><span class="tok-x">:</span> <span class="tok-t">bool</span> <span class="tok-o">=</span> <span class="tok-n">True</span>`,
+          `    <span class="tok-p">contrast</span><span class="tok-x">:</span> <span class="tok-t">float</span> <span class="tok-o">=</span> <span class="tok-n">14.5</span>`,
+          ``,
+          `    <span class="tok-k">def</span> <span class="tok-f">describe</span><span class="tok-x">(</span><span class="tok-sp">self</span><span class="tok-x">,</span> <span class="tok-a">editor</span><span class="tok-x">:</span> <span class="tok-t">str</span> <span class="tok-o">=</span> <span class="tok-s">"Zed"</span><span class="tok-x">)</span> <span class="tok-o">-&gt;</span> <span class="tok-t">str</span><span class="tok-x">:</span>`,
+          `        <span class="tok-k">return</span> <span class="tok-s">f"{</span><span class="sel"><span class="tok-sp">self</span><span class="tok-x">.</span><span class="tok-p">name</span></span><span class="tok-s">} on {</span><span class="tok-a">editor</span><span class="tok-s">} ({</span><span class="tok-sp">self</span><span class="tok-x">.</span><span class="tok-p">contrast</span><span class="tok-s">}:1)"</span>`,
+          ``,
+          `<span class="tok-v">palette</span> <span class="tok-o">=</span> <span class="tok-t">ThemePalette</span><span class="tok-x">(</span><span class="tok-s">"Modern Dark Pro"</span><span class="tok-x">)</span>`,
+          `<span class="tok-f">print</span><span class="tok-x">(</span><span class="tok-v">palette</span><span class="tok-x">.</span><span class="tok-f">describe</span><span class="tok-x">())</span>`
+        ]
+      },
+      rs: {
+        label: "Rust",
+        lines: [
+          `<span class="tok-c">/// Zed theme descriptor with strict v0.2.0 schema support</span>`,
+          `<span class="tok-k">pub struct</span> <span class="tok-t">Theme</span><span class="tok-x">&lt;</span><span class="tok-sp">'a</span><span class="tok-x">&gt;</span> <span class="tok-x">{</span>`,
+          `    <span class="tok-k">pub</span> <span class="tok-p">name</span><span class="tok-x">:</span> <span class="tok-o">&amp;</span><span class="tok-sp">'a</span> <span class="tok-t">str</span><span class="tok-x">,</span>`,
+          `    <span class="tok-k">pub</span> <span class="tok-p">accent</span><span class="tok-x">:</span> <span class="tok-o">&amp;</span><span class="tok-sp">'a</span> <span class="tok-t">str</span><span class="tok-x">,</span>`,
+          `<span class="tok-x">}</span>`,
+          ``,
+          `<span class="tok-k">impl</span><span class="tok-x">&lt;</span><span class="tok-sp">'a</span><span class="tok-x">&gt;</span> <span class="tok-t">Theme</span><span class="tok-x">&lt;</span><span class="tok-sp">'a</span><span class="tok-x">&gt;</span> <span class="tok-x">{</span>`,
+          `    <span class="tok-k">pub fn</span> <span class="tok-f">apply</span><span class="tok-x">(</span><span class="tok-o">&amp;</span><span class="tok-sp">self</span><span class="tok-x">,</span> <span class="tok-a">opacity</span><span class="tok-x">:</span> <span class="tok-t">u8</span><span class="tok-x">)</span> <span class="tok-o">-&gt;</span> <span class="tok-t">String</span> <span class="tok-x">{</span>`,
+          `        <span class="tok-f">format!</span><span class="tok-x">(</span><span class="tok-s">"{} ({} @ {}%)"</span><span class="tok-x">,</span> <span class="sel"><span class="tok-sp">self</span><span class="tok-x">.</span><span class="tok-p">name</span></span><span class="tok-x">,</span> <span class="tok-sp">self</span><span class="tok-x">.</span><span class="tok-p">accent</span><span class="tok-x">,</span> <span class="tok-a">opacity</span><span class="tok-x">)</span>`,
+          `    <span class="tok-x">}</span>`,
+          `<span class="tok-x">}</span>`,
+          ``,
+          `<span class="tok-k">fn</span> <span class="tok-f">main</span><span class="tok-x">()</span> <span class="tok-x">{</span>`,
+          `    <span class="tok-k">let</span> <span class="tok-v">t</span> <span class="tok-o">=</span> <span class="tok-t">Theme</span> <span class="tok-x">{</span> <span class="tok-p">name</span><span class="tok-x">:</span> <span class="tok-s">"Modern Dark Pro"</span><span class="tok-x">,</span> <span class="tok-p">accent</span><span class="tok-x">:</span> <span class="tok-s">"#007acc"</span> <span class="tok-x">};</span>`,
+          `    <span class="tok-f">println!</span><span class="tok-x">(</span><span class="tok-s">"{}"</span><span class="tok-x">,</span> <span class="tok-v">t</span><span class="tok-x">.</span><span class="tok-f">apply</span><span class="tok-x">(</span><span class="tok-n">100</span><span class="tok-x">));</span>`,
+          `<span class="tok-x">}</span>`
+        ]
+      }
+    };
+
+    const INSTALL = {
+      unix: {
+        cmd: `mkdir -p ~/.config/zed/themes && curl -fsSL https://github.com/dvigo/modern-dark-pro-zed/releases/latest/download/modern-dark-pro.json -o ~/.config/zed/themes/modern-dark-pro.json`,
+        note: `Zed hot-reloads ~/.config/zed/themes/ automatically. Press Cmd+K Cmd+T (macOS) or Ctrl+K Ctrl+T (Linux) to pick Monokai, Night, or Dracula.`
+      },
+      win: {
+        cmd: `New-Item -ItemType Directory -Force -Path "$env:APPDATA\\Zed\\themes" | Out-Null; Invoke-WebRequest -Uri "https://github.com/dvigo/modern-dark-pro-zed/releases/latest/download/modern-dark-pro.json" -OutFile "$env:APPDATA\\Zed\\themes\\modern-dark-pro.json"`,
+        note: `Run in PowerShell. Then press Ctrl+K Ctrl+T inside Zed to select your Modern Dark Pro variant.`
+      },
+      dev: {
+        cmd: `git clone https://github.com/dvigo/modern-dark-pro-zed.git`,
+        note: `Then open Zed, press Cmd+Shift+P / Ctrl+Shift+P, run "zed: install dev extension", and choose the cloned modern-dark-pro-zed folder.`
+      }
+    };
+
+    let currentVariant = "monokai";
+    let currentLang = "ts";
+    let currentInstall = "unix";
+    let toastTimer;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast("Copy failed — please copy manually"));
+    }
+
+    function renderCode() {
+      const snippet = SNIPPETS[currentLang];
+      const view = document.getElementById("code-view");
+      view.innerHTML = snippet.lines
+        .map((line, i) => {
+          const isActive = i === 8;
+          return `<div class="code-line${isActive ? " active-line" : ""}"><span class="ln">${i + 1}</span><span>${line || " "}</span></div>`;
+        })
+        .join("");
+      document.getElementById("status-lang").textContent = snippet.label;
+
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+    }
+
+    function renderVariant() {
+      const v = VARIANTS[currentVariant];
+      document.documentElement.dataset.theme = currentVariant;
+      document.getElementById("window-title").innerHTML = `modern-dark-pro &mdash; ${v.name}`;
+      document.getElementById("status-theme").textContent = v.name;
+
+      document.querySelectorAll("[data-variant]").forEach((btn) => {
+        btn.setAttribute("aria-selected", String(btn.dataset.variant === currentVariant));
+      });
+
+      const grid = document.getElementById("palette-grid");
+      grid.innerHTML = v.swatches
+        .map(
+          ([label, hex]) => `
+            <button class="swatch" type="button" data-hex="${hex}" title="Copy ${hex}">
+              <span class="swatch-color" style="background:${hex};"></span>
+              <span>
+                <span class="swatch-label">${label}</span>
+                <span class="swatch-hex">${hex}</span>
+              </span>
+            </button>`
+        )
+        .join("");
+
+      grid.querySelectorAll(".swatch").forEach((btn) => {
+        btn.addEventListener("click", () => copyText(btn.dataset.hex, `Copied ${btn.dataset.hex}`));
+      });
+    }
+
+    function renderInstall() {
+      const info = INSTALL[currentInstall];
+      document.getElementById("install-cmd").textContent = info.cmd;
+      document.getElementById("install-note").textContent = info.note;
+      document.querySelectorAll("[data-install]").forEach((btn) => {
+        btn.setAttribute("aria-selected", String(btn.dataset.install === currentInstall));
+      });
+    }
+
+    document.querySelectorAll("[data-variant]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentVariant = btn.dataset.variant;
+        renderVariant();
+      });
+    });
+
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentLang = btn.dataset.lang;
+        renderCode();
+      });
+    });
+
+    document.querySelectorAll("[data-install]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentInstall = btn.dataset.install;
+        renderInstall();
+      });
+    });
+
+    document.getElementById("copy-install").addEventListener("click", () => {
+      copyText(INSTALL[currentInstall].cmd, "Install command copied!");
+    });
+
+    renderVariant();
+    renderCode();
+    renderInstall();
+  </script>
+</body>
+</html>
